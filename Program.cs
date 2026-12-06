@@ -1,5 +1,4 @@
 ﻿using fc_automation;
-using System.Reflection.PortableExecutable;
 
 // Bewusst ohne Testframework, damit keine externen Pakete nötig sind
 var failures = 0;

@@ -7,7 +7,7 @@ namespace fc_automation
     /// Wartet auf Leergut -> befüllt (Timer läuft) -> wartet auf freien Vollgutplatz
     /// Wartende Maschinen werden in Reihenfolge bedient
     /// </summary>
-    internal sealed class Simulator : IControlSystemObserver
+    internal sealed class Simulator : IControlSystemObserver, IDisposable
     {
         private const int MachineCount = 3;
 
@@ -74,5 +74,12 @@ namespace fc_automation
         public void OnEmptyPlaceSensorChanged() => Update();
 
         public void OnFullPlaceSensorChanged() => Update();
+
+        public void Dispose()
+        {
+            _machines.ForEach(machine => machine.Stop());
+            _waitingForEmpty.Clear();
+            _waitingForUnload.Clear();
+        }
     }
 }

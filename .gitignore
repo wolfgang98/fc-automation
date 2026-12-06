@@ -1,0 +1,7 @@
+# Build-Ausgaben
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+
+# Visual Studio
+.vs/
